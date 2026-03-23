@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brief — Consultorio Monte Tabor</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{--bg:#f5f2ee;--surface:#fff;--surface2:#faf8f5;--border:#e2ddd6;--accent:#2d6a4f;--accent2:#52b788;--accent3:#b7e4c7;--ink:#1a1a2e;--muted:#7a7068;--warn:#e07c24;--radius:14px;--shadow:0 4px 24px rgba(0,0,0,.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+.header{background:var(--accent);color:white;padding:18px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 20px rgba(45,106,79,.3);flex-wrap:wrap;gap:10px}
+.hd-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:700}
+.hd-sub{font-size:11.5px;opacity:.75;margin-top:2px}
+.hd-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.prog-wrap{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);padding:6px 13px;border-radius:30px}
+.prog-text{font-size:12px;font-weight:600;white-space:nowrap}
+.prog-bar{width:100px;height:5px;background:rgba(255,255,255,.25);border-radius:10px;overflow:hidden}
+.prog-fill{height:100%;background:var(--accent3);border-radius:10px;transition:width .3s}
+.btn-pdf{background:white;color:var(--accent);border:none;padding:8px 16px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all .2s}
+.btn-pdf:hover{background:var(--accent3);transform:translateY(-1px)}
+.container{max-width:980px;margin:0 auto;padding:24px 18px 80px}
+.intro-box{background:linear-gradient(135deg,var(--accent) 0%,#1b4332 100%);color:white;border-radius:18px;padding:24px 28px;margin-bottom:24px;position:relative;overflow:hidden}
+.intro-box::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;background:rgba(255,255,255,.05);border-radius:50%}
+.intro-box h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:7px}
+.intro-box p{font-size:13px;opacity:.85;line-height:1.6;max-width:650px}
+.intro-stats{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+.istat{background:rgba(255,255,255,.12);border-radius:10px;padding:9px 16px;text-align:center}
+.istat .num{font-size:24px;font-weight:700;font-family:'Playfair Display',serif}
+.istat .lbl{font-size:10.5px;opacity:.75;margin-top:1px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;padding:10px 14px;background:var(--surface);border-radius:10px;border:1px solid var(--border);align-items:center}
+.legend strong{font-size:12px;margin-right:2px}
+.leg-item{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted)}
+.leg-dot{width:9px;height:9px;border-radius:3px}
+.nav-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px;position:sticky;top:72px;z-index:50;background:var(--bg);padding:9px 0;border-bottom:1px solid var(--border)}
+.nav-pill{padding:5px 12px;border-radius:20px;font-size:11.5px;font-weight:500;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);transition:all .2s;white-space:nowrap;display:flex;align-items:center;gap:4px;font-family:'DM Sans',sans-serif}
+.nav-pill:hover{border-color:var(--accent2);color:var(--accent)}
+.nav-pill.active{background:var(--accent);color:white;border-color:var(--accent)}
+.pill-count{background:rgba(255,255,255,.25);padding:0 5px;border-radius:10px;font-size:10px}
+.nav-pill:not(.active) .pill-count{background:#e8f5ee;color:var(--accent)}
+.section-block{margin-bottom:32px;scroll-margin-top:140px}
+.section-header{display:flex;align-items:center;gap:11px;margin-bottom:12px;padding:14px 16px;background:var(--surface);border-radius:12px;border:1px solid var(--border)}
+.section-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.section-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700}
+.section-sub{font-size:11.5px;color:var(--muted);margin-top:2px}
+.sec-prog{margin-left:auto;font-size:11.5px;color:var(--muted);background:var(--surface2);padding:3px 9px;border-radius:20px;white-space:nowrap;border:1px solid var(--border)}
+.q-grid{display:flex;flex-direction:column;gap:9px}
+.qcard{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:14px 16px;transition:all .2s;position:relative}
+.qcard:hover{border-color:var(--accent2);box-shadow:var(--shadow)}
+.qcard.answered{border-color:var(--accent2);background:linear-gradient(135deg,#f0faf5 0%,#fff 100%)}
+.imp-badge{position:absolute;top:11px;right:13px;background:#fff3e0;color:#e65100;font-size:10px;font-weight:600;padding:2px 7px;border-radius:20px}
+.qcard.answered .imp-badge{background:var(--accent3);color:#1b4332;}
+.q-header{display:flex;align-items:flex-start;gap:9px;margin-bottom:7px}
+.q-num{width:21px;height:21px;border-radius:6px;background:#e8f5ee;color:var(--accent);font-size:9.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .2s}
+.qcard.answered .q-num{background:var(--accent);color:white}
+.q-text{font-size:13.5px;font-weight:500;line-height:1.55;color:var(--ink);flex:1;padding-right:90px}
+.q-tags{display:flex;gap:5px;flex-wrap:wrap;margin-left:30px;margin-bottom:7px}
+.tag{font-size:10.5px;padding:2px 7px;border-radius:10px;font-weight:500}
+.answer-area{margin-left:30px}
+.answer-input{width:100%;min-height:60px;border:1.5px solid var(--border);border-radius:9px;padding:9px 11px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--ink);background:var(--surface2);resize:vertical;outline:none;transition:all .2s}
+.answer-input:focus{border-color:var(--accent2);background:white;box-shadow:0 0 0 3px rgba(82,183,136,.12)}
+.answer-input::placeholder{color:#bbb}
+.q-footer{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.chk-label{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);cursor:pointer;user-select:none}
+.chk-label input{display:none}
+.chkbox{width:16px;height:16px;border:2px solid var(--border);border-radius:4px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.chk-label input:checked + .chkbox{background:var(--accent);border-color:var(--accent)}
+.char-count{font-size:10.5px;color:var(--muted)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:white;border-radius:18px;padding:28px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.2);text-align:center}
+.modal h3{font-family:'Playfair Display',serif;font-size:20px;margin-bottom:8px}
+.modal p{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.5}
+.modal-btns{display:flex;gap:10px;justify-content:center}
+.btn-ok{background:var(--accent);color:white;border:none;padding:10px 24px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-ok:hover{background:#1b4332;transform:translateY(-1px)}
+.btn-cancel{background:var(--surface2);color:var(--ink);border:1.5px solid var(--border);padding:10px 20px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s}
+.btn-cancel:hover{border-color:var(--accent2)}
+.toast{position:fixed;bottom:20px;right:20px;background:var(--accent);color:white;padding:10px 16px;border-radius:10px;font-size:12px;font-weight:500;z-index:2000;transform:translateY(80px);opacity:0;transition:all .3s;display:flex;align-items:center;gap:6px}
+.toast.show{transform:translateY(0);opacity:1}
+@media(max-width:600px){.header{padding:12px 14px}.container{padding:12px 10px 60px}.prog-wrap{display:none}.q-text{padding-right:0}.imp-badge{position:static;margin-bottom:5px;display:inline-block}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <div class="hd-title">📋 Brief — Consultorio Monte Tabor</div>
+    <div class="hd-sub">Consultorio Médico Familiar · Levantamiento de Requisitos</div>
+  </div>
+  <div class="hd-right">
+    <div class="prog-wrap">
+      <span class="prog-text" id="progText">0 / 98 respondidas</span>
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+    <button class="btn-pdf" onclick="openModal()">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+      Exportar PDF
+    </button>
+  </div>
+</header>
+
+<div class="container">
+  <div class="intro-box">
+    <h2>Guía de Entrevista</h2>
+    <p>Respondan las preguntas conforme avanzan. Todo se guarda automáticamente en el navegador. Al terminar, exporten el PDF.</p>
+    <div class="intro-stats">
+      <div class="istat"><div class="num">98</div><div class="lbl">Preguntas</div></div>
+      <div class="istat"><div class="num" id="statDone">0</div><div class="lbl">Respondidas</div></div>
+      <div class="istat"><div class="num" id="statPend">98</div><div class="lbl">Pendientes</div></div>
+      <div class="istat"><div class="num">8</div><div class="lbl">Secciones</div></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <strong>Etiquetas:</strong>
+    <div class="leg-item"><div class="leg-dot" style="background:#e65100"></div>🔥 Prioritario</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#3949ab"></div>🎨 Diseño</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#00695c"></div>⚙️ Técnico</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#880e4f"></div>📊 Datos</div>
+    <div class="leg-item"><div class="leg-dot" style="background:#6a1b9a"></div>🔄 Proceso</div>
+    <div class="leg-item" style="margin-left:4px"><div style="width:9px;height:9px;border-left:3px solid #e07c24;border-radius:2px"></div>Borde = Importante</div>
+  </div>
+
+  <nav class="nav-pills" id="navPills">
+    <button class="nav-pill" onclick="goTo('intro')">🏥 Sobre el Consultorio <span class="pill-count">14</span></button>
+<button class="nav-pill" onclick="goTo('processes')">⚙️ Procesos Actuales <span class="pill-count">11</span></button>
+<button class="nav-pill" onclick="goTo('design')">🎨 Diseño Visual <span class="pill-count">6</span></button>
+<button class="nav-pill" onclick="goTo('data')">📂 Datos a Registrar <span class="pill-count">14</span></button>
+<button class="nav-pill" onclick="goTo('exams')">🔬 Exámenes y Resultados <span class="pill-count">12</span></button>
+<button class="nav-pill" onclick="goTo('appointments')">📅 Citas y Agenda <span class="pill-count">11</span></button>
+<button class="nav-pill" onclick="goTo('patients')">👥 Experiencia del Paciente <span class="pill-count">13</span></button>
+<button class="nav-pill" onclick="goTo('security')">🔐 Seguridad y Roles <span class="pill-count">17</span></button>
+
+  </nav>
+
+  
+<div class="section-block" id="section_intro">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8f5ee">🏥</div>
+    <div>
+      <div class="section-title">1. Sobre el Consultorio</div>
+      <div class="section-sub">Logística general, servicios y equipo de trabajo</div>
+    </div>
+    <div class="sec-prog" id="sp_intro">0 / 14</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_0_0" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_0">1</span>
+    <span class="q-text">¿Qué servicios médicos ofrecen actualmente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_0','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_0" onchange="onCheck('q_0_0','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_1" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_1">2</span>
+    <span class="q-text">¿Atienden solo medicina general o también otras especialidades? ¿Planean incorporar más?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_1','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_1" onchange="onCheck('q_0_1','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_2" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_2">3</span>
+    <span class="q-text">¿Cuántos médicos trabajan en la clínica?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_2','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_2" onchange="onCheck('q_0_2','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_3" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_3">4</span>
+    <span class="q-text">¿Cuántas personas atienden en recepción o administración?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_0_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_3','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_3" onchange="onCheck('q_0_3','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_4" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_4">5</span>
+    <span class="q-text">¿Cuántos pacientes atienden aproximadamente por día?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_4','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_4" onchange="onCheck('q_0_4','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_5" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_5">6</span>
+    <span class="q-text">¿Cuál es el horario de atención?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_0_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_5','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_5" onchange="onCheck('q_0_5','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_5">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_6" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_6">7</span>
+    <span class="q-text">¿Trabajan con citas programadas o también atienden por orden de llegada?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_6" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_6','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_6" onchange="onCheck('q_0_6','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_6">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_7" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_7">8</span>
+    <span class="q-text">¿Cuántas personas trabajan actualmente en el consultorio? (médicos, administrativos, apoyo)</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_0_7" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_7','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_7" onchange="onCheck('q_0_7','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_7">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_8" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_8">9</span>
+    <span class="q-text">¿Qué tipo de personas trabajan dentro del emprendimiento? ¿Hay familiares o personas con dificultad con lo digital?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_8" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_8','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_8" onchange="onCheck('q_0_8','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_8">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_9" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_9">10</span>
+    <span class="q-text">¿Algún miembro no está familiarizado con la tecnología?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_9" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_9','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_9" onchange="onCheck('q_0_9','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_9">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_10" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_10">11</span>
+    <span class="q-text">¿Qué tipo de pacientes suelen atender?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_0_10" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_10','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_10" onchange="onCheck('q_0_10','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_10">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_11" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_11">12</span>
+    <span class="q-text">¿Tienen algún horario específico de atención o atienden casos fuera de horario?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_0_11" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_11','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_11" onchange="onCheck('q_0_11','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_11">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_12" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_12">13</span>
+    <span class="q-text">¿Cada médico tiene pacientes asignados o cualquiera puede atender a cualquiera?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_12" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_12','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_12" onchange="onCheck('q_0_12','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_12">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_0_13" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_0_13">14</span>
+    <span class="q-text">¿Cuál es la distribución de las tareas dentro del consultorio?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_0_13" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_0_13','intro')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_0_13" onchange="onCheck('q_0_13','intro')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_0_13">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="section-block" id="section_processes">
+  <div class="section-header">
+    <div class="section-icon" style="background:#f3e5f5">⚙️</div>
+    <div>
+      <div class="section-title">2. Procesos Actuales</div>
+      <div class="section-sub">Problemas con Excel, papel y prioridades de mejora</div>
+    </div>
+    <div class="sec-prog" id="sp_processes">0 / 11</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_1_0" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_0">15</span>
+    <span class="q-text">¿Qué problemas tienen actualmente al manejar información en papel o Excel?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_0','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_0" onchange="onCheck('q_1_0','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_1" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_1">16</span>
+    <span class="q-text">¿Qué errores ocurren con más frecuencia usando Excel o papel?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_1','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_1" onchange="onCheck('q_1_1','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_2" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_2">17</span>
+    <span class="q-text">¿Qué proceso consideran más urgente mejorar?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_2','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_2" onchange="onCheck('q_1_2','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_3" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_3">18</span>
+    <span class="q-text">¿Qué tareas les gustaría automatizar completamente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_3','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_3" onchange="onCheck('q_1_3','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_4" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_4">19</span>
+    <span class="q-text">¿Hay alguna tarea que les gustaría dejar manual (en papel o Excel)?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_4','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_4" onchange="onCheck('q_1_4','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_5" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_5">20</span>
+    <span class="q-text">¿Qué procesos les gustaría mejorar primero con el sistema?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_5','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_5" onchange="onCheck('q_1_5','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_5">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_6" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_6">21</span>
+    <span class="q-text">¿Cuál es la tarea que más tiempo les consume en citas y registros médicos?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_6" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_6','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_6" onchange="onCheck('q_1_6','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_6">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_7" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_7">22</span>
+    <span class="q-text">En Excel, ¿qué funciones les quitan más tiempo?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_7" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_7','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_7" onchange="onCheck('q_1_7','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_7">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_8" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_8">23</span>
+    <span class="q-text">¿Qué funcionalidades de Excel les gustaría que tenga el nuevo sistema?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_8" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_8','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_8" onchange="onCheck('q_1_8','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_8">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_9" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_9">24</span>
+    <span class="q-text">¿Tienen respaldo de la información en caso de pérdida?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_9" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_9','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_9" onchange="onCheck('q_1_9','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_9">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_1_10" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_1_10">25</span>
+    <span class="q-text">¿Cómo recuerdan actualmente tratamientos o procedimientos pasados?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_1_10" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_1_10','processes')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_1_10" onchange="onCheck('q_1_10','processes')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_1_10">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="section-block" id="section_design">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8eaf6">🎨</div>
+    <div>
+      <div class="section-title">3. Diseño Visual</div>
+      <div class="section-sub">Estilo, colores, logo y preferencias de interfaz</div>
+    </div>
+    <div class="sec-prog" id="sp_design">0 / 6</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_2_0" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_2_0">26</span>
+    <span class="q-text">¿Qué estilo visual prefieren para la app? (minimalista, moderno, clásico, colorido)</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e8eaf6;color:#3949ab">🎨 Diseño</span></div>
+  <div class="answer-area">
+    <textarea id="q_2_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_2_0','design')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_2_0" onchange="onCheck('q_2_0','design')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_2_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_2_1" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_2_1">27</span>
+    <span class="q-text">¿Tienen colores institucionales? ¿Cuáles son?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e8eaf6;color:#3949ab">🎨 Diseño</span></div>
+  <div class="answer-area">
+    <textarea id="q_2_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_2_1','design')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_2_1" onchange="onCheck('q_2_1','design')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_2_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_2_2" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_2_2">28</span>
+    <span class="q-text">¿Su empresa cuenta con logo?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e8eaf6;color:#3949ab">🎨 Diseño</span></div>
+  <div class="answer-area">
+    <textarea id="q_2_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_2_2','design')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_2_2" onchange="onCheck('q_2_2','design')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_2_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_2_3" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_2_3">29</span>
+    <span class="q-text">¿Tienen algún diseño en mente para la app o sitio web?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e8eaf6;color:#3949ab">🎨 Diseño</span></div>
+  <div class="answer-area">
+    <textarea id="q_2_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_2_3','design')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_2_3" onchange="onCheck('q_2_3','design')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_2_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_2_4" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_2_4">30</span>
+    <span class="q-text">Al abrir la app, ¿qué les gustaría que el usuario vea primero?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e8eaf6;color:#3949ab">🎨 Diseño</span></div>
+  <div class="answer-area">
+    <textarea id="q_2_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_2_4','design')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_2_4" onchange="onCheck('q_2_4','design')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_2_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_2_5" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_2_5">31</span>
+    <span class="q-text">¿Desean un modo oscuro (para descanso de la vista)?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e8eaf6;color:#3949ab">🎨 Diseño</span></div>
+  <div class="answer-area">
+    <textarea id="q_2_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_2_5','design')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_2_5" onchange="onCheck('q_2_5','design')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_2_5">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="section-block" id="section_data">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fce4ec">📂</div>
+    <div>
+      <div class="section-title">4. Datos a Registrar</div>
+      <div class="section-sub">Pacientes, consultas, historial clínico y medicamentos</div>
+    </div>
+    <div class="sec-prog" id="sp_data">0 / 14</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_3_0" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_0">32</span>
+    <span class="q-text">¿Qué datos consideran importantes guardar de cada paciente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_0','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_0" onchange="onCheck('q_3_0','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_1" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_1">33</span>
+    <span class="q-text">¿Qué información debería tener una consulta médica?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_1','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_1" onchange="onCheck('q_3_1','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_2" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_2">34</span>
+    <span class="q-text">¿Qué información debe tener una cita médica?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_2','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_2" onchange="onCheck('q_3_2','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_3" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_3">35</span>
+    <span class="q-text">¿Desean guardar alergias o enfermedades previas del paciente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_3','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_3" onchange="onCheck('q_3_3','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_4" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_4">36</span>
+    <span class="q-text">¿Debe registrarse el motivo de la consulta?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_4','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_4" onchange="onCheck('q_3_4','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_5" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_5">37</span>
+    <span class="q-text">¿Debe registrarse el estado de la cita (pendiente, atendida, cancelada)?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_5','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_5" onchange="onCheck('q_3_5','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_5">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_6" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_6">38</span>
+    <span class="q-text">¿Desean registrar procedimientos realizados?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_6" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_6','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_6" onchange="onCheck('q_3_6','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_6">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_7" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_7">39</span>
+    <span class="q-text">¿Desean guardar observaciones médicas?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_7" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_7','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_7" onchange="onCheck('q_3_7','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_7">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_8" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_8">40</span>
+    <span class="q-text">¿Cómo manejan los medicamentos? ¿Los tienen en clínica o solo los recetan?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_8" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_8','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_8" onchange="onCheck('q_3_8','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_8">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_9" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_9">41</span>
+    <span class="q-text">¿Desean registrar medicamentos recetados en cada consulta, incluyendo dosis y frecuencias?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_9" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_9','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_9" onchange="onCheck('q_3_9','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_9">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_10" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_10">42</span>
+    <span class="q-text">¿Sobre las recetas: prefieren que estén asociadas a la cita o al paciente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_10" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_10','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_10" onchange="onCheck('q_3_10','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_10">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_11" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_11">43</span>
+    <span class="q-text">¿Desean que el médico pueda editar consultas ya guardadas?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_11" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_11','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_11" onchange="onCheck('q_3_11','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_11">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_12" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_12">44</span>
+    <span class="q-text">¿Además de procedimientos y medicamentos, qué otros datos les gustaría en el historial clínico?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_12" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_12','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_12" onchange="onCheck('q_3_12','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_12">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_3_13" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_3_13">45</span>
+    <span class="q-text">¿Existe información que preferirían seguir llevando en papel?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_3_13" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_3_13','data')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_3_13" onchange="onCheck('q_3_13','data')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_3_13">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="section-block" id="section_exams">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e0f2f1">🔬</div>
+    <div>
+      <div class="section-title">5. Exámenes y Resultados</div>
+      <div class="section-sub">Solicitud, seguimiento y almacenamiento de exámenes médicos</div>
+    </div>
+    <div class="sec-prog" id="sp_exams">0 / 12</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_4_0" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_0">46</span>
+    <span class="q-text">¿Los médicos solicitan exámenes a los pacientes? ¿Qué tipos con más frecuencia?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_0','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_0" onchange="onCheck('q_4_0','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_1" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_1">47</span>
+    <span class="q-text">¿Los exámenes se realizan dentro de la clínica o en laboratorios externos?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_1','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_1" onchange="onCheck('q_4_1','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_2" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_2">48</span>
+    <span class="q-text">¿Dónde guardan actualmente los resultados de los exámenes?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_2','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_2" onchange="onCheck('q_4_2','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_3" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_3">49</span>
+    <span class="q-text">¿Cómo reciben los resultados actualmente? (papel, correo, WhatsApp, físico)</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_3','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_3" onchange="onCheck('q_4_3','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_4" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_4">50</span>
+    <span class="q-text">¿Los resultados se pueden perder o extraviar?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_4','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_4" onchange="onCheck('q_4_4','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_5" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_5">51</span>
+    <span class="q-text">¿Desean guardar los resultados dentro del sistema?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_5','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_5" onchange="onCheck('q_4_5','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_5">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_6" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_6">52</span>
+    <span class="q-text">¿Desean subir archivos o fotografías de los resultados?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_6" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_6','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_6" onchange="onCheck('q_4_6','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_6">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_7" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_7">53</span>
+    <span class="q-text">¿Desean escribir observaciones sobre el resultado?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_7" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_7','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_7" onchange="onCheck('q_4_7','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_7">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_8" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_8">54</span>
+    <span class="q-text">¿Desean relacionar el resultado con una consulta médica específica?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_8" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_8','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_8" onchange="onCheck('q_4_8','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_8">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_9" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_9">55</span>
+    <span class="q-text">¿Desean indicar si el examen ya fue realizado o está pendiente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_9" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_9','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_9" onchange="onCheck('q_4_9','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_9">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_10" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_10">56</span>
+    <span class="q-text">¿Desean ver qué pacientes tienen exámenes pendientes?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_10" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_10','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_10" onchange="onCheck('q_4_10','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_10">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_4_11" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_4_11">57</span>
+    <span class="q-text">¿Desean que el médico pueda ver todos los exámenes anteriores del paciente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_4_11" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_4_11','exams')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_4_11" onchange="onCheck('q_4_11','exams')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_4_11">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="section-block" id="section_appointments">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fff3e0">📅</div>
+    <div>
+      <div class="section-title">6. Citas y Agenda</div>
+      <div class="section-sub">Gestión de citas, cancelaciones y recordatorios</div>
+    </div>
+    <div class="sec-prog" id="sp_appointments">0 / 11</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_5_0" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_0">58</span>
+    <span class="q-text">¿Cómo solicitan los pacientes sus citas actualmente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_0','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_0" onchange="onCheck('q_5_0','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_1" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_1">59</span>
+    <span class="q-text">¿Con cuánta anticipación suelen agendar sus consultas?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_5_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_1','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_1" onchange="onCheck('q_5_1','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_2" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_2">60</span>
+    <span class="q-text">¿Con cuánta anticipación puede un paciente agendar una cita?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_5_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_2','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_2" onchange="onCheck('q_5_2','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_3" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_3">61</span>
+    <span class="q-text">¿Quién programa, reprograma y cancela citas?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_3','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_3" onchange="onCheck('q_5_3','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_4" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_4">62</span>
+    <span class="q-text">¿Quién necesita ver las citas? (administrador, médicos, ambos)</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_4','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_4" onchange="onCheck('q_5_4','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_5" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_5">63</span>
+    <span class="q-text">¿Desean enviar recordatorios de citas al paciente? ¿Por correo? ¿Con cuánto tiempo de anticipación?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_5','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_5" onchange="onCheck('q_5_5','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_5">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_6" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_6">64</span>
+    <span class="q-text">¿Desean permitir que el paciente cancele su cita desde la app?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_6" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_6','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_6" onchange="onCheck('q_5_6','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_6">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_7" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_7">65</span>
+    <span class="q-text">¿Qué pasa cuando un paciente no llega? ¿Cómo lo registran?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_7" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_7','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_7" onchange="onCheck('q_5_7','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_7">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_8" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_8">66</span>
+    <span class="q-text">¿Cómo se gestionan las citas perdidas o canceladas y qué dificultades surgen?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_8" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_8','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_8" onchange="onCheck('q_5_8','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_8">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_9" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_9">67</span>
+    <span class="q-text">¿Los pacientes suelen cancelar o no presentarse con frecuencia?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_5_9" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_9','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_9" onchange="onCheck('q_5_9','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_9">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_5_10" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_5_10">68</span>
+    <span class="q-text">¿Debería ser posible agregar notas del médico sobre la cita?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_5_10" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_5_10','appointments')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_5_10" onchange="onCheck('q_5_10','appointments')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_5_10">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="section-block" id="section_patients">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e3f2fd">👥</div>
+    <div>
+      <div class="section-title">7. Experiencia del Paciente</div>
+      <div class="section-sub">Acceso a historial, comunicación y autogestión</div>
+    </div>
+    <div class="sec-prog" id="sp_patients">0 / 13</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_6_0" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_0">69</span>
+    <span class="q-text">¿Qué dificultades enfrentan actualmente los pacientes al asistir a la clínica? (espera, pérdida de info, pagos)</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_0','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_0" onchange="onCheck('q_6_0','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_1" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_1">70</span>
+    <span class="q-text">¿Cómo consultan los pacientes su información sobre consultas anteriores o tratamientos?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_1','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_1" onchange="onCheck('q_6_1','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_2" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_2">71</span>
+    <span class="q-text">¿Les gustaría que los pacientes pudieran ver su historial médico desde una app?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_2','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_2" onchange="onCheck('q_6_2','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_3" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_3">72</span>
+    <span class="q-text">¿Consideran útil que los pacientes reciban sus recetas o indicaciones de forma digital?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_3','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_3" onchange="onCheck('q_6_3','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_4" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_4">73</span>
+    <span class="q-text">¿Les gustaría que los pacientes pudieran solicitar citas desde su celular?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_4','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_4" onchange="onCheck('q_6_4','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_5" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_5">74</span>
+    <span class="q-text">¿Qué información creen que es importante que el paciente pueda consultar por sí mismo?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_5','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_5" onchange="onCheck('q_6_5','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_5">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_6" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_6">75</span>
+    <span class="q-text">¿Existen pacientes que tienen dificultades para usar tecnología o apps móviles?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_6" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_6','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_6" onchange="onCheck('q_6_6','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_6">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_7" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_7">76</span>
+    <span class="q-text">¿Les gustaría un sistema donde el paciente pueda registrarse o actualizar sus datos antes de la consulta?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_7" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_7','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_7" onchange="onCheck('q_6_7','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_7">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_8" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_8">77</span>
+    <span class="q-text">¿Los pacientes suelen extraviar recetas, indicaciones o documentos médicos?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_8" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_8','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_8" onchange="onCheck('q_6_8','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_8">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_9" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_9">78</span>
+    <span class="q-text">¿Por qué medios se comunican normalmente los pacientes con la clínica? (teléfono, WhatsApp, presencial)</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#f3e5f5;color:#6a1b9a">🔄 Proceso</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_9" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_9','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_9" onchange="onCheck('q_6_9','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_9">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_10" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_10">79</span>
+    <span class="q-text">¿Los pacientes suelen comunicarse con la clínica después de la consulta para seguimiento?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_6_10" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_10','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_10" onchange="onCheck('q_6_10','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_10">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_11" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_11">80</span>
+    <span class="q-text">¿Qué mejorarían primero en la experiencia del paciente dentro de la clínica?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_11" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_11','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_11" onchange="onCheck('q_6_11','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_11">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_6_12" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_6_12">81</span>
+    <span class="q-text">¿Desean que el sistema permita enviar resultados, indicaciones o avisos directamente al paciente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_6_12" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_6_12','patients')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_6_12" onchange="onCheck('q_6_12','patients')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_6_12">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+<div class="section-block" id="section_security">
+  <div class="section-header">
+    <div class="section-icon" style="background:#fce4ec">🔐</div>
+    <div>
+      <div class="section-title">8. Seguridad y Roles</div>
+      <div class="section-sub">Permisos, usuarios y acceso al sistema</div>
+    </div>
+    <div class="sec-prog" id="sp_security">0 / 17</div>
+  </div>
+  <div class="q-grid">
+<div class="qcard" id="card_q_7_0" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_0">82</span>
+    <span class="q-text">¿Quiénes usarán el sistema exactamente?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_0" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_0','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_0" onchange="onCheck('q_7_0','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_0">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_1" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_1">83</span>
+    <span class="q-text">¿Desean que cada persona tenga su propio usuario y contraseña?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_1" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_1','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_1" onchange="onCheck('q_7_1','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_1">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_2" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_2">84</span>
+    <span class="q-text">¿Desean que el paciente guarde sus propios datos para agendar citas?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_2" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_2','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_2" onchange="onCheck('q_7_2','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_2">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_3" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_3">85</span>
+    <span class="q-text">¿Qué puede hacer cada rol? (Médico, Recepcionista, Administrador)</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_3" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_3','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_3" onchange="onCheck('q_7_3','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_3">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_4" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_4">86</span>
+    <span class="q-text">¿El médico puede ver todos los pacientes o solo los suyos?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_4" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_4','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_4" onchange="onCheck('q_7_4','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_4">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_5" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_5">87</span>
+    <span class="q-text">¿Quiénes podrán ver información médica confidencial?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_5" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_5','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_5" onchange="onCheck('q_7_5','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_5">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_6" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_6">88</span>
+    <span class="q-text">¿Quién puede eliminar información del sistema?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_6" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_6','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_6" onchange="onCheck('q_7_6','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_6">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_7" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_7">89</span>
+    <span class="q-text">¿Desean registrar quién hizo cada cambio en el sistema?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_7" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_7','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_7" onchange="onCheck('q_7_7','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_7">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_8" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_8">90</span>
+    <span class="q-text">¿Quién será el encargado principal del sistema?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_7_8" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_8','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_8" onchange="onCheck('q_7_8','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_8">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_9" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_9">91</span>
+    <span class="q-text">¿Desde dónde les gustaría acceder a la app? (consultorio, casa, ambos)</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_9" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_9','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_9" onchange="onCheck('q_7_9','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_9">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_10" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_10">92</span>
+    <span class="q-text">Si alguien deja de trabajar, ¿cómo les gustaría gestionar la pérdida de acceso?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_10" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_10','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_10" onchange="onCheck('q_7_10','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_10">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_11" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_11">93</span>
+    <span class="q-text">¿Existe alguien más (recepción/farmacia) que necesite acceso?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_7_11" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_11','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_11" onchange="onCheck('q_7_11','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_11">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_12" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_12">94</span>
+    <span class="q-text">¿Desean imprimir recetas, citas, reportes o historial médico?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#e0f2f1;color:#00695c">⚙️ Técnico</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_12" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_12','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_12" onchange="onCheck('q_7_12','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_12">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_13" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_13">95</span>
+    <span class="q-text">¿Desean que las recetas impresas incluyan la firma del médico?</span>
+  </div>
+  
+  <div class="answer-area">
+    <textarea id="q_7_13" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_13','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_13" onchange="onCheck('q_7_13','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_13">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_14" style="border-left:4px solid #e07c24;">
+  <span class="imp-badge">⚠ Importante</span>
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_14">96</span>
+    <span class="q-text">¿Qué información necesita ver un médico inmediatamente al iniciar sesión?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_14" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_14','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_14" onchange="onCheck('q_7_14','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_14">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_15" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_15">97</span>
+    <span class="q-text">¿Qué funciones adicionales consideran prioritarias fuera de las citas?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fff3e0;color:#e65100">🔥 Prioritario</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_15" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_15','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_15" onchange="onCheck('q_7_15','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_15">0 chars</span>
+    </div>
+  </div>
+</div>
+<div class="qcard" id="card_q_7_16" style="">
+  
+  <div class="q-header">
+    <span class="q-num" id="qnum_q_7_16">98</span>
+    <span class="q-text">¿Qué información de sus trabajadores les gustaría guardar en el sistema?</span>
+  </div>
+  <div class="q-tags"><span class="tag" style="background:#fce4ec;color:#880e4f">📊 Datos</span></div>
+  <div class="answer-area">
+    <textarea id="q_7_16" class="answer-input" placeholder="Escribe la respuesta aquí..." oninput="onAnswer(this,'q_7_16','security')"></textarea>
+    <div class="q-footer">
+      <label class="chk-label">
+        <input type="checkbox" id="chk_q_7_16" onchange="onCheck('q_7_16','security')">
+        <span class="chkbox"><svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="white" stroke-width="2.5"><polyline points="2,6 5,9 10,3"/></svg></span>
+        Marcar como respondida
+      </label>
+      <span class="char-count" id="cc_q_7_16">0 chars</span>
+    </div>
+  </div>
+</div></div>
+</div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div style="font-size:36px;margin-bottom:12px">📄</div>
+    <h3>Exportar como PDF</h3>
+    <p>Se generará un PDF con todas las preguntas y respuestas, listo para compartir con su equipo.</p>
+    <div class="modal-btns">
+      <button class="btn-ok" onclick="generatePDF()">Generar PDF</button>
+      <button class="btn-cancel" onclick="closeModal()">Cancelar</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">✓ Guardado automáticamente</div>
+
+<script>
+const TOTAL = 98;
+const SEC_TOTALS = {"intro":14,"processes":11,"design":6,"data":14,"exams":12,"appointments":11,"patients":13,"security":17};
+const SEC_IDS = ["intro","processes","design","data","exams","appointments","patients","security"];
+const ALL_IDS = [{"id": "q_0_0", "sec": "intro"}, {"id": "q_0_1", "sec": "intro"}, {"id": "q_0_2", "sec": "intro"}, {"id": "q_0_3", "sec": "intro"}, {"id": "q_0_4", "sec": "intro"}, {"id": "q_0_5", "sec": "intro"}, {"id": "q_0_6", "sec": "intro"}, {"id": "q_0_7", "sec": "intro"}, {"id": "q_0_8", "sec": "intro"}, {"id": "q_0_9", "sec": "intro"}, {"id": "q_0_10", "sec": "intro"}, {"id": "q_0_11", "sec": "intro"}, {"id": "q_0_12", "sec": "intro"}, {"id": "q_0_13", "sec": "intro"}, {"id": "q_1_0", "sec": "processes"}, {"id": "q_1_1", "sec": "processes"}, {"id": "q_1_2", "sec": "processes"}, {"id": "q_1_3", "sec": "processes"}, {"id": "q_1_4", "sec": "processes"}, {"id": "q_1_5", "sec": "processes"}, {"id": "q_1_6", "sec": "processes"}, {"id": "q_1_7", "sec": "processes"}, {"id": "q_1_8", "sec": "processes"}, {"id": "q_1_9", "sec": "processes"}, {"id": "q_1_10", "sec": "processes"}, {"id": "q_2_0", "sec": "design"}, {"id": "q_2_1", "sec": "design"}, {"id": "q_2_2", "sec": "design"}, {"id": "q_2_3", "sec": "design"}, {"id": "q_2_4", "sec": "design"}, {"id": "q_2_5", "sec": "design"}, {"id": "q_3_0", "sec": "data"}, {"id": "q_3_1", "sec": "data"}, {"id": "q_3_2", "sec": "data"}, {"id": "q_3_3", "sec": "data"}, {"id": "q_3_4", "sec": "data"}, {"id": "q_3_5", "sec": "data"}, {"id": "q_3_6", "sec": "data"}, {"id": "q_3_7", "sec": "data"}, {"id": "q_3_8", "sec": "data"}, {"id": "q_3_9", "sec": "data"}, {"id": "q_3_10", "sec": "data"}, {"id": "q_3_11", "sec": "data"}, {"id": "q_3_12", "sec": "data"}, {"id": "q_3_13", "sec": "data"}, {"id": "q_4_0", "sec": "exams"}, {"id": "q_4_1", "sec": "exams"}, {"id": "q_4_2", "sec": "exams"}, {"id": "q_4_3", "sec": "exams"}, {"id": "q_4_4", "sec": "exams"}, {"id": "q_4_5", "sec": "exams"}, {"id": "q_4_6", "sec": "exams"}, {"id": "q_4_7", "sec": "exams"}, {"id": "q_4_8", "sec": "exams"}, {"id": "q_4_9", "sec": "exams"}, {"id": "q_4_10", "sec": "exams"}, {"id": "q_4_11", "sec": "exams"}, {"id": "q_5_0", "sec": "appointments"}, {"id": "q_5_1", "sec": "appointments"}, {"id": "q_5_2", "sec": "appointments"}, {"id": "q_5_3", "sec": "appointments"}, {"id": "q_5_4", "sec": "appointments"}, {"id": "q_5_5", "sec": "appointments"}, {"id": "q_5_6", "sec": "appointments"}, {"id": "q_5_7", "sec": "appointments"}, {"id": "q_5_8", "sec": "appointments"}, {"id": "q_5_9", "sec": "appointments"}, {"id": "q_5_10", "sec": "appointments"}, {"id": "q_6_0", "sec": "patients"}, {"id": "q_6_1", "sec": "patients"}, {"id": "q_6_2", "sec": "patients"}, {"id": "q_6_3", "sec": "patients"}, {"id": "q_6_4", "sec": "patients"}, {"id": "q_6_5", "sec": "patients"}, {"id": "q_6_6", "sec": "patients"}, {"id": "q_6_7", "sec": "patients"}, {"id": "q_6_8", "sec": "patients"}, {"id": "q_6_9", "sec": "patients"}, {"id": "q_6_10", "sec": "patients"}, {"id": "q_6_11", "sec": "patients"}, {"id": "q_6_12", "sec": "patients"}, {"id": "q_7_0", "sec": "security"}, {"id": "q_7_1", "sec": "security"}, {"id": "q_7_2", "sec": "security"}, {"id": "q_7_3", "sec": "security"}, {"id": "q_7_4", "sec": "security"}, {"id": "q_7_5", "sec": "security"}, {"id": "q_7_6", "sec": "security"}, {"id": "q_7_7", "sec": "security"}, {"id": "q_7_8", "sec": "security"}, {"id": "q_7_9", "sec": "security"}, {"id": "q_7_10", "sec": "security"}, {"id": "q_7_11", "sec": "security"}, {"id": "q_7_12", "sec": "security"}, {"id": "q_7_13", "sec": "security"}, {"id": "q_7_14", "sec": "security"}, {"id": "q_7_15", "sec": "security"}, {"id": "q_7_16", "sec": "security"}];
+const STORAGE_KEY = 'monte_tabor_v3';
+
+function saveAll() {
+  const d = {};
+  ALL_IDS.forEach(o => {
+    const ta = document.getElementById(o.id);
+    const chk = document.getElementById('chk_' + o.id);
+    if(ta) d[o.id] = {a: ta.value, c: chk ? chk.checked : false};
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); } catch(e) {}
+  showToast();
+}
+
+function loadAll() {
+  let raw;
+  try { raw = localStorage.getItem(STORAGE_KEY); } catch(e) {}
+  if(!raw) return;
+  try {
+    const d = JSON.parse(raw);
+    Object.entries(d).forEach(([id, val]) => {
+      const ta = document.getElementById(id);
+      const chk = document.getElementById('chk_' + id);
+      if(ta && val.a) { ta.value = val.a; document.getElementById('cc_' + id).textContent = val.a.length + ' chars'; }
+      if(chk && val.c) { chk.checked = true; setAnswered(id, true); }
+    });
+  } catch(e) {}
+  updateProgress();
+  SEC_IDS.forEach(updateSecProg);
+}
+
+function onAnswer(ta, qid, secId) {
+  document.getElementById('cc_' + qid).textContent = ta.value.length + ' chars';
+  if(ta.value.length > 3) {
+    const chk = document.getElementById('chk_' + qid);
+    if(!chk.checked) { chk.checked = true; setAnswered(qid, true); updateSecProg(secId); updateProgress(); }
+  }
+  saveAll();
+}
+
+function onCheck(qid, secId) {
+  const chk = document.getElementById('chk_' + qid);
+  setAnswered(qid, chk.checked);
+  updateSecProg(secId);
+  updateProgress();
+  saveAll();
+}
+
+function setAnswered(qid, val) {
+  const card = document.getElementById('card_' + qid);
+  if(!card) return;
+  if(val) card.classList.add('answered'); else card.classList.remove('answered');
+  const badge = card.querySelector('.imp-badge');
+  if(badge) badge.textContent = val ? '✓ Respondida' : '⚠ Importante';
+}
+
+function updateProgress() {
+  const done = document.querySelectorAll('.qcard.answered').length;
+  const pct = Math.round(done / TOTAL * 100);
+  document.getElementById('progText').textContent = done + ' / ' + TOTAL + ' respondidas';
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('statDone').textContent = done;
+  document.getElementById('statPend').textContent = TOTAL - done;
+}
+
+function updateSecProg(secId) {
+  const el = document.getElementById('section_' + secId);
+  if(!el) return;
+  const done = el.querySelectorAll('.qcard.answered').length;
+  document.getElementById('sp_' + secId).textContent = done + ' / ' + SEC_TOTALS[secId];
+}
+
+function goTo(id) {
+  const el = document.getElementById('section_' + id);
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      const id = e.target.id.replace('section_','');
+      const idx = SEC_IDS.indexOf(id);
+      document.querySelectorAll('.nav-pill').forEach((p,i) => p.classList.toggle('active', i===idx));
+    }
+  });
+}, {threshold:0.15});
+SEC_IDS.forEach(id => { const el = document.getElementById('section_'+id); if(el) obs.observe(el); });
+
+let toastT;
+function showToast() {
+  clearTimeout(toastT);
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  toastT = setTimeout(() => t.classList.remove('show'), 1500);
+}
+
+function openModal() { document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal() { document.getElementById('modalOverlay').classList.remove('open'); }
+document.getElementById('modalOverlay').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+
+function generatePDF() {
+  closeModal();
+  const {jsPDF} = window.jspdf;
+  const doc = new jsPDF({orientation:'p',unit:'mm',format:'a4'});
+  const W=210,H=297,mL=15,mR=15,cW=W-mL-mR;
+  let y=0;
+  const G=[45,106,79],LG=[183,228,199],INK=[26,26,46],MT=[122,112,104],WH=[255,255,255],WN=[224,124,36];
+
+  function np() {
+    doc.addPage(); y=14;
+    doc.setFillColor(...G); doc.rect(0,0,W,8,'F');
+    doc.setTextColor(...WH); doc.setFontSize(7); doc.setFont('helvetica','bold');
+    doc.text('Brief de Entrevista — Consultorio Monte Tabor', mL, 5.5);
+    doc.text('Pág. '+doc.internal.getCurrentPageInfo().pageNumber, W-mR, 5.5, {align:'right'});
+    y=16;
+  }
+  function cy(n) { if(y+n>H-14) np(); }
+
+  // Cover
+  doc.setFillColor(...G); doc.rect(0,0,W,H,'F');
+  doc.setDrawColor(...WH); doc.setLineWidth(0.2);
+  doc.circle(W-15,25,55); doc.circle(W+5,85,80);
+  doc.setFillColor(...LG); doc.rect(0,H-32,W,32,'F');
+  doc.setTextColor(...WH);
+  doc.setFontSize(8); doc.setFont('helvetica','normal');
+  doc.text('DOCUMENTO INTERNO — LEVANTAMIENTO DE REQUISITOS', mL, 45);
+  doc.setFontSize(30); doc.setFont('helvetica','bold');
+  doc.text('Brief de Entrevista', mL, 68);
+  doc.setFontSize(13); doc.setFont('helvetica','normal');
+  doc.text('Consultorio Médico Familiar', mL, 80);
+  doc.setFontSize(20); doc.setFont('helvetica','bold');
+  doc.text('Monte Tabor', mL, 91);
+  const dn = document.querySelectorAll('.qcard.answered').length;
+  const pc = Math.round(dn/98*100);
+  doc.setFontSize(9.5); doc.setFont('helvetica','normal');
+  doc.text('Total de preguntas: 98', mL, 110);
+  doc.text('Respondidas: '+dn+' ('+pc+'%)', mL, 119);
+  doc.text('Secciones: 8', mL, 128);
+  const now = new Date();
+  doc.setTextColor(...INK); doc.setFontSize(8);
+  doc.text('Generado el '+now.toLocaleDateString('es-SV',{day:'2-digit',month:'long',year:'numeric'})+' — '+now.toLocaleTimeString('es-SV',{hour:'2-digit',minute:'2-digit'}), mL, H-12);
+
+  np();
+
+  const allCards = document.querySelectorAll('.qcard');
+  let curSec = '';
+
+  allCards.forEach((card, i) => {
+    const sb = card.closest('.section-block');
+    const sid = sb ? sb.id.replace('section_','') : '';
+    const stEl = sb ? sb.querySelector('.section-title') : null;
+    const stTxt = stEl ? stEl.textContent : '';
+
+    if(sid !== curSec) {
+      curSec = sid;
+      cy(16);
+      doc.setFillColor(...G); doc.roundedRect(mL,y,cW,10,2,2,'F');
+      doc.setTextColor(...WH); doc.setFontSize(10); doc.setFont('helvetica','bold');
+      doc.text(stTxt, mL+4, y+7);
+      y+=13;
+    }
+
+    const qTxt = card.querySelector('.q-text') ? card.querySelector('.q-text').textContent : '';
+    const answered = card.classList.contains('answered');
+    const important = card.style.borderLeft && card.style.borderLeft.includes('e07c24');
+    const taId = card.id.replace('card_','');
+    const ta = document.getElementById(taId);
+    const ans = ta ? ta.value.trim() : '';
+
+    const qL = doc.splitTextToSize(qTxt, cW-13);
+    const aL = ans ? doc.splitTextToSize(ans, cW-17) : [];
+    const ch = 6 + qL.length*4.3 + (ans ? aL.length*4+9 : 5) + 4;
+
+    cy(ch);
+    doc.setFillColor(...(answered ? [240,250,245] : [250,248,245]));
+    doc.roundedRect(mL,y,cW,ch,2,2,'F');
+    if(important) { doc.setFillColor(...WN); doc.rect(mL,y,3,ch,'F'); }
+
+    doc.setFillColor(...(answered ? G : [150,190,165]));
+    doc.roundedRect(mL+3,y+2,6,6,1,1,'F');
+    doc.setTextColor(...WH); doc.setFontSize(6); doc.setFont('helvetica','bold');
+    doc.text(String(i+1), mL+6, y+5.8, {align:'center'});
+
+    doc.setTextColor(...INK); doc.setFontSize(8.8); doc.setFont('helvetica','bold');
+    doc.text(qL, mL+11, y+6);
+    let iy = y+6+qL.length*4.3;
+
+    if(ans) {
+      iy+=2;
+      doc.setFillColor(255,255,255); doc.roundedRect(mL+10,iy-1,cW-13,aL.length*4+4,1,1,'F');
+      doc.setTextColor(...INK); doc.setFontSize(8.2); doc.setFont('helvetica','normal');
+      doc.text(aL, mL+13, iy+2.5);
+    } else {
+      iy+=2;
+      doc.setTextColor(...MT); doc.setFontSize(7.5); doc.setFont('helvetica','italic');
+      doc.text('(sin respuesta)', mL+11, iy+2);
+    }
+    y += ch+3;
+  });
+
+  doc.save('Brief_MonteTabor_'+now.toISOString().slice(0,10)+'.pdf');
+}
+
+loadAll();
+document.querySelectorAll('.nav-pill')[0]?.classList.add('active');
+</script>
+</body>
+</html>
